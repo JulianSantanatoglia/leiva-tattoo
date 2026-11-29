@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef, type MouseEvent } from 'react'
-import { instagramUrl, tattooArtist } from '../config/artist'
+import { emailUrl, instagramUrl, mapsUrl, tattooArtist } from '../config/artist'
 import { gallery } from '../data/gallery'
 import { scrollToId } from '../utils/scroll'
 import { whatsappUrl } from '../utils/whatsapp'
@@ -87,10 +87,26 @@ export function Contact() {
           </h2>
 
           <div className="mt-16 grid gap-10 border-t border-line pt-10 md:mt-24 md:grid-cols-12">
-            <dl className="grid gap-6 sm:grid-cols-3 md:col-span-7">
+            <dl className="grid gap-6 sm:grid-cols-2 md:col-span-7">
               <div>
                 <dt className="label text-smoke">Estudio</dt>
-                <dd className="mt-2 text-lg">{tattooArtist.location}</dd>
+                <dd className="mt-2 text-lg">
+                  <address className="not-italic">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="ink-link">
+                      {tattooArtist.address.street}
+                      <br />
+                      {tattooArtist.address.postalCode} {tattooArtist.address.city}
+                    </a>
+                  </address>
+                </dd>
+              </div>
+              <div>
+                <dt className="label text-smoke">Email</dt>
+                <dd className="mt-2 text-lg break-all">
+                  <a href={emailUrl} className="ink-link">
+                    {tattooArtist.email}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="label text-smoke">Instagram</dt>
@@ -124,7 +140,9 @@ export function Contact() {
             <br />
             {tattooArtist.role}
             <br />
-            Almería / Spain
+            {tattooArtist.address.street}
+            <br />
+            {tattooArtist.address.postalCode} {tattooArtist.address.city}
           </p>
           <p className="leading-relaxed">
             Dotwork
@@ -142,6 +160,16 @@ export function Contact() {
             <li>
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="ink-link text-bone">
                 WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={emailUrl} className="ink-link text-bone">
+                Email
+              </a>
+            </li>
+            <li>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="ink-link text-bone">
+                Cómo llegar
               </a>
             </li>
           </ul>
