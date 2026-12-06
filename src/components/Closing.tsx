@@ -136,9 +136,9 @@ export function Contact() {
       <footer className="relative border-t border-line bg-ink py-12">
         <div className="shell label grid gap-10 text-smoke md:grid-cols-4">
           <p className="leading-relaxed">
-            <span className="text-bone">{tattooArtist.name}</span>
+            <span className="text-bone">{tattooArtist.brand}</span>
             <br />
-            {tattooArtist.role}
+            {tattooArtist.name} · {tattooArtist.role}
             <br />
             {tattooArtist.address.street}
             <br />
@@ -177,7 +177,7 @@ export function Contact() {
             <a href="#top" onClick={toTop} className="ink-link text-bone">
               Volver arriba ↑
             </a>
-            <p className="md:mt-6">© {new Date().getFullYear()} {tattooArtist.name}</p>
+            <p className="md:mt-6">© {new Date().getFullYear()} {tattooArtist.brand}</p>
           </div>
         </div>
       </footer>
