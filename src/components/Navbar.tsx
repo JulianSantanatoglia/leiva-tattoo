@@ -60,8 +60,7 @@ export function Navbar() {
       >
         <nav aria-label="Principal" className="shell flex h-16 items-center justify-between">
           <a href="#top" onClick={go('top')} className="group flex items-baseline gap-3">
-            <span className="display text-[1.35rem] leading-none tracking-normal">{tattooArtist.name}</span>
-            <span className="label hidden text-smoke sm:inline">Tattoo</span>
+            <span className="display text-[1.35rem] leading-none tracking-normal">{tattooArtist.brand}</span>
           </a>
 
           <ul className="label hidden items-center gap-10 md:flex">

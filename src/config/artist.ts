@@ -3,6 +3,7 @@
  * y se actualizará en toda la web.
  */
 export const tattooArtist = {
+  brand: 'Leiva Tattoo Ink',
   name: 'Salva Leiva',
   firstName: 'Salva',
   lastName: 'Leiva',
