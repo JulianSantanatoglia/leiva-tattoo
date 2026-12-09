@@ -43,7 +43,7 @@ export default function App() {
         <StyleSection />
         <Gallery />
         <Process />
-        <PainScale />
+        <PainScale onConsult={(zone) => refine({ zone })} />
         <TattooFinder onRefine={refine} />
         <WhatsAppForm key={prefill.version} initial={prefill.data} />
         <InstagramSection />

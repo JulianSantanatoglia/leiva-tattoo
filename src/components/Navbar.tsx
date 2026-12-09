@@ -10,6 +10,7 @@ const links = [
   { id: 'work', label: 'Trabajos' },
   { id: 'style', label: 'Estilos' },
   { id: 'process', label: 'Proceso' },
+  { id: 'pain', label: 'Dolor' },
   { id: 'contact', label: 'Contacto' },
 ]
 

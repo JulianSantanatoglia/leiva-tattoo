@@ -7,6 +7,13 @@ import { InkButton, Lines, Reveal, SectionLabel } from './ui'
 
 const MAX_IDEA = 600
 
+/** Si la zona llega precargada desde el mapa del dolor y no está en la lista, se añade como opción (antes de "Otra"). */
+function withValue(options: readonly string[], value?: string): readonly string[] {
+  if (!value || options.includes(value)) return options
+  const other = options.indexOf('Otra')
+  return other === -1 ? [...options, value] : [...options.slice(0, other), value, ...options.slice(other)]
+}
+
 function OptionGroup({
   index,
   legend,
@@ -119,7 +126,7 @@ export function WhatsAppForm({ initial }: { initial?: Consultation }) {
               </motion.p>
             )}
           </AnimatePresence>
-          <OptionGroup index="B" legend="Zona" options={consultOptions.zone} value={data.zone} onChange={(v) => set('zone', v)} />
+          <OptionGroup index="B" legend="Zona" options={withValue(consultOptions.zone, initial?.zone)} value={data.zone} onChange={(v) => set('zone', v)} />
           <OptionGroup
             index="C"
             legend="Tamaño aproximado"

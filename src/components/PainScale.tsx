@@ -3,12 +3,13 @@ import { useState } from 'react'
 import { painZones } from '../data/content'
 import { painColor } from '../utils/pain'
 import { BodyMap } from './BodyMap'
-import { Lines, Reveal, SectionLabel } from './ui'
+import { InkButton, Lines, Reveal, SectionLabel } from './ui'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 const pad = (n: number) => String(n).padStart(2, '0')
 
-export function PainScale() {
+/** `onConsult` lleva a la consulta con la zona elegida ya marcada. */
+export function PainScale({ onConsult }: { onConsult: (zone: string) => void }) {
   const [selectedId, setSelectedId] = useState('costillas')
   const zone = painZones.find((z) => z.id === selectedId) ?? painZones[0]
   const [min, max] = zone.range
@@ -103,6 +104,15 @@ export function PainScale() {
                 </div>
               </motion.div>
             </AnimatePresence>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <InkButton variant="solid" onClick={() => onConsult(zone.name)} aria-label={`Consultar por un tatuaje en: ${zone.name}`}>
+              Consultar por esta zona
+            </InkButton>
+            <p className="label text-smoke">
+              Zona: <span className="text-bone">{zone.name}</span>
+            </p>
           </div>
 
           {/* Alternativa accesible al mapa (teclado y lectores de pantalla) */}
