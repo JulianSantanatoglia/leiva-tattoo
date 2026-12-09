@@ -6,7 +6,7 @@ import { InkLink, Lines, Reveal, SectionLabel } from './ui'
 
 // Las palabras entre *asteriscos* se componen en serif itálica.
 const MANIFESTO =
-  'Cada punto se coloca *a mano.* Cada línea se mide antes de tocar la piel. Sin catálogos ni atajos: cada pieza se dibuja para *una persona,* una zona y una historia concretas.'
+  'Coloco cada punto *a mano.* Mido cada línea antes de tocar la piel. Sin catálogos ni atajos: dibujo cada pieza para *una persona,* una zona y una historia concretas.'
 
 type Token = { text: string; italic: boolean }
 
@@ -136,21 +136,21 @@ function Artist() {
       </figure>
 
       <div className="md:col-span-5 md:col-start-8 md:pb-12">
-        <p className="label text-smoke">El artista</p>
+        <p className="label text-smoke">Sobre mí</p>
         <h3 className="display mt-4 text-[20vw] md:text-[7vw] xl:text-[7rem]">
           <Lines lines={['Salva', 'Leiva']} from="right" />
         </h3>
         <p className="serif mt-4 text-2xl text-smoke md:text-3xl">Tatuador en Almería</p>
         <Reveal>
           <p className="mt-8 max-w-md text-[1.02rem] leading-relaxed text-bone/85">
-            Salva trabaja la tinta negra en tres lenguajes: puntillismo, geometría y black &amp; grey. Mandalas,
-            patrones y sombras construidas con paciencia, pensadas para acompañar la forma del cuerpo.
+            Trabajo la tinta negra en tres lenguajes: puntillismo, geometría y black &amp; grey. Mandalas, patrones
+            y sombras que construyo con paciencia, pensadas para acompañar la forma del cuerpo.
           </p>
           <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-smoke">
-            Trabaja con cita previa y en sesiones sin prisas, porque una pieza bien hecha necesita su tiempo.
+            Trabajo con cita previa y en sesiones sin prisas, porque una pieza bien hecha necesita su tiempo.
           </p>
           <InkLink href="#work" onClick={toWork} className="mt-10">
-            See the work
+            Ver mi trabajo
           </InkLink>
         </Reveal>
       </div>

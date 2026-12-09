@@ -22,12 +22,12 @@ export function InstagramSection() {
         <div>
           <SectionLabel index="08">Instagram</SectionLabel>
           <h2 id="ig-title" className="display mt-8 text-[15vw] md:text-[8vw] xl:text-[8rem]">
-            <Lines lines={['Follow', 'the work']} />
+            <Lines lines={['Sigue', 'mi trabajo']} />
           </h2>
         </div>
         <Reveal className="md:pb-3">
           <p className="max-w-xs text-[0.95rem] leading-relaxed text-smoke">
-            Trabajos recientes, bocetos y huecos libres en la agenda. Todo pasa primero por Instagram.
+            Mis trabajos recientes, bocetos y huecos libres en la agenda. Todo lo cuento primero en Instagram.
           </p>
           <InkLink href={instagramUrl} target="_blank" rel="noopener noreferrer" className="mt-6">
             @{tattooArtist.instagram}
@@ -80,10 +80,10 @@ export function Contact() {
           className="pointer-events-none absolute top-1/2 right-[-35%] aspect-square w-[110vw] -translate-y-1/2 text-bone/[0.07] md:right-[-18%] md:w-[70vw]"
         />
         <div className="shell relative">
-          <SectionLabel index="09">Contact</SectionLabel>
-          <p className="serif mt-10 text-4xl text-smoke md:text-6xl">Have an idea?</p>
+          <SectionLabel index="09">Contacto</SectionLabel>
+          <p className="serif mt-10 text-4xl text-smoke md:text-6xl">¿Tienes una idea?</p>
           <h2 id="contact-title" className="display mt-4 text-[18vw] md:text-[12.5vw] xl:text-[13rem]">
-            <Lines lines={["Let's turn", 'it into ink.']} from="left" />
+            <Lines lines={['Hagámosla', 'tinta.']} from="left" />
           </h2>
 
           <div className="mt-16 grid gap-10 border-t border-line pt-10 md:mt-24 md:grid-cols-12">
@@ -123,7 +123,7 @@ export function Contact() {
             </dl>
             <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
               <InkLink href={whatsappUrl()} target="_blank" rel="noopener noreferrer" variant="solid">
-                Book a session
+                Pide cita
               </InkLink>
               <InkLink href={instagramUrl} target="_blank" rel="noopener noreferrer">
                 Instagram
@@ -145,9 +145,9 @@ export function Contact() {
             {tattooArtist.address.postalCode} {tattooArtist.address.city}
           </p>
           <p className="leading-relaxed">
-            Dotwork
+            Puntillismo
             <br />
-            Geometry
+            Geometría
             <br />
             Black &amp; Grey
           </p>

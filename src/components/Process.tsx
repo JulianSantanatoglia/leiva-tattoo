@@ -57,13 +57,13 @@ export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="relative bg-ink pt-28 md:pt-40">
       <div className="shell">
-        <SectionLabel index="04">The process</SectionLabel>
+        <SectionLabel index="04">El proceso</SectionLabel>
         <h2 id="process-title" className="display mt-8 text-[17vw] md:text-[10vw] xl:text-[10rem]">
           <Lines
             lines={[
-              'From idea',
+              'De la idea',
               <span key="b" className="block text-right">
-                <span className="serif mr-[0.2em] text-[0.62em] text-smoke">to</span>skin.
+                <span className="serif mr-[0.2em] text-[0.62em] text-smoke">a la</span>piel.
               </span>,
             ]}
           />

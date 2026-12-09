@@ -26,7 +26,7 @@ function StyleVisual({ active }: { active: number }) {
               seed={101 + active * 7}
               width={style.image.width}
               height={style.image.height}
-              alt={`Tatuaje de ${style.local} de Salva Leiva`}
+              alt={`Tatuaje de ${style.title.toLowerCase()} de Salva Leiva`}
               className="h-full w-full"
             />
           </motion.div>
@@ -83,7 +83,7 @@ function StyleBlock({
         seed={101 + index * 7}
         width={style.image.width}
         height={style.image.height}
-        alt={`Tatuaje de ${style.local} de Salva Leiva`}
+        alt={`Tatuaje de ${style.title.toLowerCase()} de Salva Leiva`}
         className="mb-10 border border-line md:hidden"
       />
       <p className="label text-smoke">{style.index}</p>
@@ -106,13 +106,13 @@ export function StyleSection() {
   return (
     <section id="style" aria-labelledby="style-title" className="relative bg-ink/80 pt-28 md:pt-40">
       <div className="shell">
-        <SectionLabel index="02">The style</SectionLabel>
+        <SectionLabel index="02">Estilos</SectionLabel>
         <h2 id="style-title" className="display mt-8 text-[17vw] md:text-[10vw] xl:text-[10rem]">
           <Lines
             lines={[
-              'One ink.',
+              'Una tinta.',
               <span key="b" className="serif block pl-[12vw] text-[0.62em] text-smoke md:pl-[22vw]">
-                three languages
+                tres lenguajes
               </span>,
             ]}
           />

@@ -34,7 +34,7 @@ export function TattooFinder({ onRefine }: { onRefine: (selection: FinderSelecti
     <section id="finder" aria-labelledby="finder-title" className="relative border-t border-line bg-ink py-28 md:py-40">
       <div className="shell grid gap-14 md:grid-cols-12">
         <div className="md:col-span-4">
-          <SectionLabel index="06">Find your tattoo</SectionLabel>
+          <SectionLabel index="06">Encuentra tu tatuaje</SectionLabel>
           <h2 id="finder-title" className="display mt-8 text-[15vw] md:text-[6.5vw] xl:text-[6.5rem]">
             <Lines lines={['Tres', 'preguntas.']} />
           </h2>
@@ -104,11 +104,11 @@ export function TattooFinder({ onRefine }: { onRefine: (selection: FinderSelecti
                 transition={{ duration: 0.7, ease: EASE }}
               >
                 <p className="display text-[14vw] md:text-[6vw] xl:text-[6rem]">
-                  Your idea
+                  Tu idea
                   <br />
-                  is ready.
+                  está lista.
                 </p>
-                <p className="serif mt-4 text-3xl text-smoke md:text-4xl">Let&rsquo;s talk about it.</p>
+                <p className="serif mt-4 text-3xl text-smoke md:text-4xl">Ahora, hablemos.</p>
 
                 <dl className="mt-10 grid grid-cols-3 border-y border-line">
                   {finderSteps.map((s) => (
@@ -121,7 +121,7 @@ export function TattooFinder({ onRefine }: { onRefine: (selection: FinderSelecti
 
                 <div className="mt-10 flex flex-wrap gap-3">
                   <InkLink href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" variant="solid">
-                    Consult on WhatsApp
+                    Consultar por WhatsApp
                   </InkLink>
                   <InkButton onClick={() => onRefine(selection)}>Añadir detalles</InkButton>
                 </div>

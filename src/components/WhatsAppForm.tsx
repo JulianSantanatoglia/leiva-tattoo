@@ -81,9 +81,9 @@ export function WhatsAppForm({ initial }: { initial?: Consultation }) {
         <h2 id="consulta-title" className="display mt-8 text-[17vw] md:text-[10vw] xl:text-[10rem]">
           <Lines
             lines={[
-              'Send',
+              'Envíame',
               <span key="b" className="block pl-[14vw] md:pl-[18vw]">
-                <span className="serif mr-[0.2em] text-[0.62em] text-smoke">your</span>idea.
+                <span className="serif mr-[0.2em] text-[0.62em] text-smoke">tu</span>idea.
               </span>,
             ]}
           />

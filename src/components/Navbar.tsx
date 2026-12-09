@@ -7,10 +7,10 @@ import { whatsappUrl } from '../utils/whatsapp'
 const EASE = [0.16, 1, 0.3, 1] as const
 
 const links = [
-  { id: 'work', label: 'Work' },
-  { id: 'style', label: 'Style' },
-  { id: 'process', label: 'Process' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'work', label: 'Trabajos' },
+  { id: 'style', label: 'Estilos' },
+  { id: 'process', label: 'Proceso' },
+  { id: 'contact', label: 'Contacto' },
 ]
 
 export function Navbar() {

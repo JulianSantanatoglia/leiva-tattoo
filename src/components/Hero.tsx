@@ -30,12 +30,12 @@ export function Hero() {
         <p>
           {tattooArtist.role}
           <br />
-          Almería / Spain
+          Almería / España
         </p>
         <p className="text-right">
-          Dotwork
+          Puntillismo
           <br />
-          Geometry
+          Geometría
           <br />
           Black &amp; Grey
         </p>
@@ -50,7 +50,7 @@ export function Hero() {
               <span key="a">{tattooArtist.firstName}</span>,
               <span key="b" className="block text-right">
                 <span className="serif mr-[0.08em] align-top text-[0.16em] leading-none text-smoke normal-case">
-                  tattoo artist
+                  tatuador
                 </span>
                 {tattooArtist.lastName}
               </span>,
@@ -65,15 +65,15 @@ export function Hero() {
         className="shell grid grid-cols-1 items-end gap-8 md:grid-cols-12"
       >
         <p className="max-w-sm text-[0.95rem] leading-relaxed text-smoke md:col-span-5">
-          Tatuajes a medida en puntillismo, geometría y black &amp; grey.{' '}
-          <span className="text-bone">Cada pieza se dibuja para una sola piel.</span>
+          Hago tatuajes a medida en puntillismo, geometría y black &amp; grey.{' '}
+          <span className="text-bone">Dibujo cada pieza para una sola piel.</span>
         </p>
         <div className="flex items-end justify-between gap-6 md:col-span-7 md:justify-end md:gap-16">
           <InkLink href="#finder" onClick={toConsult} variant="solid">
-            Start your idea
+            Empieza tu idea
           </InkLink>
           <div className="label flex flex-col items-center gap-3 text-smoke" aria-hidden="true">
-            <span>Scroll</span>
+            <span>Baja</span>
             <span className="relative h-12 w-px overflow-hidden bg-line">
               <span className="scroll-cue absolute inset-0 bg-bone" />
             </span>

@@ -12,8 +12,6 @@ export type GalleryItem = {
   width: number
   height: number
   seed: number
-  /** Posición en la composición editorial (móvil: 6 columnas / desktop: 12). */
-  layout: string
 }
 
 export const gallery: GalleryItem[] = [
@@ -27,7 +25,6 @@ export const gallery: GalleryItem[] = [
     width: 1152,
     height: 1522,
     seed: 11,
-    layout: 'col-span-6 md:col-span-6 md:col-start-1',
   },
   {
     id: '02',
@@ -39,7 +36,6 @@ export const gallery: GalleryItem[] = [
     width: 859,
     height: 1600,
     seed: 22,
-    layout: 'col-span-4 col-start-3 md:col-span-4 md:col-start-9 md:mt-40',
   },
   {
     id: '03',
@@ -51,7 +47,6 @@ export const gallery: GalleryItem[] = [
     width: 1256,
     height: 1370,
     seed: 33,
-    layout: 'col-span-5 md:col-span-5 md:col-start-2 md:-mt-10',
   },
   {
     id: '04',
@@ -63,7 +58,6 @@ export const gallery: GalleryItem[] = [
     width: 1017,
     height: 1181,
     seed: 44,
-    layout: 'col-span-4 col-start-3 md:col-span-4 md:col-start-8 md:mt-28',
   },
   {
     id: '05',
@@ -75,7 +69,6 @@ export const gallery: GalleryItem[] = [
     width: 1031,
     height: 1600,
     seed: 55,
-    layout: 'col-span-3 md:col-span-4 md:col-start-1 md:mt-16',
   },
   {
     id: '06',
@@ -87,7 +80,6 @@ export const gallery: GalleryItem[] = [
     width: 1296,
     height: 1503,
     seed: 66,
-    layout: 'col-span-3 mt-20 md:col-span-4 md:col-start-5 md:mt-48',
   },
   {
     id: '07',
@@ -98,6 +90,5 @@ export const gallery: GalleryItem[] = [
     width: 1320,
     height: 1496,
     seed: 77,
-    layout: 'col-span-5 col-start-2 md:col-span-3 md:col-start-10 md:mt-8',
   },
 ]

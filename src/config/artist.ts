@@ -7,7 +7,7 @@ export const tattooArtist = {
   name: 'Salva Leiva',
   firstName: 'Salva',
   lastName: 'Leiva',
-  role: 'Tattoo Artist',
+  role: 'Tatuador',
   city: 'Almería',
   country: 'España',
   location: 'Almería, España',
