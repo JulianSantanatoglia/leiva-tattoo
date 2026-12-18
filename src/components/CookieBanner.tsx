@@ -26,7 +26,10 @@ export function CookieBanner() {
           <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/85">
             Esta web solo usa cookies de terceros para mostrarte el <strong className="text-bone">mapa de Google Maps</strong>{' '}
             con la ubicación del estudio. Si las rechazas, el mapa no se carga, pero puedes abrir la ruta en Google Maps
-            igualmente.
+            igualmente.{' '}
+            <a href="/cookies.html" className="text-bone underline underline-offset-2 hover:text-gold">
+              Más información
+            </a>
           </p>
           {consent && (
             <p className="label mt-3 text-smoke">Ahora mismo: {consent === 'granted' ? 'aceptadas' : 'rechazadas'}</p>

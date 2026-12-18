@@ -177,7 +177,23 @@ export function Contact() {
           <p>
             © {new Date().getFullYear()} {tattooArtist.brand}
           </p>
-          <p>Puntillismo · Geometría · Black &amp; Grey · Realismo</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <a href="/aviso-legal.html" className="ink-link hover:text-bone">
+                Aviso legal
+              </a>
+            </li>
+            <li>
+              <a href="/privacidad.html" className="ink-link hover:text-bone">
+                Privacidad
+              </a>
+            </li>
+            <li>
+              <a href="/cookies.html" className="ink-link hover:text-bone">
+                Política de cookies
+              </a>
+            </li>
+          </ul>
         </div>
       </footer>
     </>
