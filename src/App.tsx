@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react'
 import { useState } from 'react'
 import { Booking } from './components/Booking'
 import { Contact } from './components/Closing'
+import { CookieBanner } from './components/CookieBanner'
 import { Faq } from './components/Faq'
 import { Gallery } from './components/Gallery'
 import { Hero } from './components/Hero'
@@ -52,6 +53,7 @@ export default function App() {
         <Contact />
       </main>
       <WhatsAppFloat />
+      <CookieBanner />
     </MotionConfig>
   )
 }

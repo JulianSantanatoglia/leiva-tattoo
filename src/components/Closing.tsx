@@ -9,6 +9,7 @@ import {
   phoneDisplay,
   tattooArtist,
 } from '../config/artist'
+import { openCookieBanner, setConsent, useConsent } from '../utils/consent'
 import { scrollToId } from '../utils/scroll'
 import { whatsappUrl } from '../utils/whatsapp'
 import { navLinks } from '../data/navigation'
@@ -20,6 +21,42 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
     <div className="flex items-baseline justify-between gap-6 border-b border-line py-4">
       <dt className="label text-smoke">{label}</dt>
       <dd className="text-right font-semibold text-bone">{children}</dd>
+    </div>
+  )
+}
+
+/** Mapa de Google: solo se carga si se han aceptado sus cookies. */
+function StudioMap() {
+  const { consent } = useConsent()
+
+  if (consent !== 'granted') {
+    return (
+      <div className="relative flex min-h-[18rem] flex-1 flex-col items-center justify-center gap-4 bg-ash p-6 text-center">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] bg-[size:44px_44px] opacity-50"
+        />
+        <span aria-hidden="true" className="relative block size-4 rotate-45 rounded-[3px_50%_50%_50%] bg-gold" />
+        <p className="relative max-w-xs text-[0.95rem] leading-relaxed text-bone/80">
+          Para ver el mapa aquí, acepta las cookies de Google Maps.
+        </p>
+        <button type="button" onClick={() => setConsent('granted')} className="ink-btn relative min-h-11 px-5">
+          Aceptar y ver el mapa
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative min-h-[18rem] flex-1 bg-ash">
+      <iframe
+        title={`Mapa: ${tattooArtist.studio}, ${fullAddress}`}
+        src={mapsEmbedUrl}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+        className="absolute inset-0 h-full w-full border-0 [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.8)_contrast(0.95)]"
+      />
     </div>
   )
 }
@@ -79,22 +116,8 @@ export function Contact() {
 
           <Reveal className="md:col-span-5" y={16}>
             <div className="flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-coal">
-              {/*
-                Mapa de Google embebido, centrado en el estudio. Se oscurece con un filtro
-                (invertir + girar el tono) para que encaje con la web sin perder el color del pin.
-                OJO: el mapa de Google instala cookies de terceros; hay que mencionarlo en la
-                política de cookies cuando estén los textos legales.
-              */}
-              <div className="relative min-h-[18rem] flex-1 bg-ash">
-                <iframe
-                  title={`Mapa: ${tattooArtist.studio}, ${fullAddress}`}
-                  src={mapsEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full border-0 [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.8)_contrast(0.95)]"
-                />
-              </div>
+              {/* Oscurecido con un filtro para encajar con la web; solo se carga con consentimiento. */}
+              <StudioMap />
               <div className="border-t border-line p-6">
                 <p className="text-lg font-semibold text-bone">{tattooArtist.studio}</p>
                 <p className="mt-1 text-bone/70">{fullAddress}</p>
@@ -142,6 +165,9 @@ export function Contact() {
             <a href={emailUrl} className="ink-link text-bone">
               Email
             </a>
+            <button type="button" onClick={openCookieBanner} className="ink-link label text-bone">
+              Cookies
+            </button>
             <a href="#top" onClick={go('top')} className="ink-link text-bone">
               Volver arriba ↑
             </a>
