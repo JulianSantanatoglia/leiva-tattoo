@@ -18,7 +18,7 @@ export function Reviews() {
         intro="La valoración de la ficha de Google del estudio, enlazada para que puedas leerla entera."
       />
 
-      <div className="shell mt-12 grid gap-3 md:mt-16 md:grid-cols-4 md:gap-4">
+      <div className="shell mt-12 grid gap-3 sm:grid-cols-2 md:mt-16 md:gap-4 xl:grid-cols-4">
         <a
           href={googleProfileUrl}
           target="_blank"

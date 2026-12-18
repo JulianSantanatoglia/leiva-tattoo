@@ -77,7 +77,7 @@ function TextField({
         <span>
           <span className="text-gold">{index}</span> — {label}
         </span>
-        {hint && <span className="text-iron">{hint}</span>}
+        {hint && <span className="text-mute">{hint}</span>}
       </label>
       {children}
     </div>
@@ -85,7 +85,7 @@ function TextField({
 }
 
 const inputClass =
-  'mt-4 w-full border-b border-line bg-transparent pb-3 text-lg text-bone placeholder:text-iron focus:border-gold focus:outline-none'
+  'mt-4 w-full border-b border-line bg-transparent pb-3 text-lg text-bone placeholder:text-mute focus:border-gold focus:outline-none'
 
 export function WhatsAppForm({ initial }: { initial?: Consultation }) {
   const [data, setData] = useState<Consultation>(initial ?? {})

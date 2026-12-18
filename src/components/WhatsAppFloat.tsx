@@ -15,6 +15,7 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Escríbeme por WhatsApp"
       tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
       className="fixed right-4 bottom-4 z-40 flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-5 font-semibold text-[#0b2614] shadow-[0_8px_30px_rgba(0,0,0,0.45)] md:right-6 md:bottom-6"
       initial={false}
       animate={{ opacity: show ? 1 : 0, y: show ? 0 : 24, pointerEvents: show ? 'auto' : 'none' }}

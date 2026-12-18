@@ -312,5 +312,4 @@ export const consultOptions = {
   style: ['Puntillismo', 'Geometría', 'Black & Grey', 'Realismo', 'Aún no lo sé'],
   zone: ['Brazo', 'Antebrazo', 'Hombro', 'Espalda', 'Pecho', 'Pierna', 'Costillas', 'Otra'],
   size: ['Pequeño', 'Mediano', 'Grande', 'Manga / proyecto grande'],
-  design: ['Sí', 'No', 'Tengo una idea'],
 } as const

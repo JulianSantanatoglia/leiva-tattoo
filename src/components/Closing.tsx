@@ -140,7 +140,7 @@ export function Contact() {
             </a>
           </div>
         </div>
-        <div className="shell label mt-12 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-iron">
+        <div className="shell label mt-12 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-mute">
           <p>
             © {new Date().getFullYear()} {tattooArtist.brand}
           </p>

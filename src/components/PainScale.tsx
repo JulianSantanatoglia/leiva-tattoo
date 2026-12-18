@@ -61,7 +61,7 @@ export function PainScale({ onConsult }: { onConsult: (zone: string) => void }) 
                       transition={{ duration: 0.75, ease: EASE }}
                     >
                       {pad(min)}
-                      <span className="text-iron">—</span>
+                      <span className="text-mute">—</span>
                       {pad(max)}
                     </motion.p>
                   </AnimatePresence>
@@ -180,7 +180,7 @@ export function PainScale({ onConsult }: { onConsult: (zone: string) => void }) 
                 const on = z.id === zone.id
                 return (
                   <tr key={z.id} className={`border-b border-line transition-colors ${on ? 'bg-coal' : ''}`}>
-                    <td className="label py-3 text-iron">{pad(i + 1)}</td>
+                    <td className="label py-3 text-mute">{pad(i + 1)}</td>
                     <th scope="row" className="py-1 font-normal">
                       <button
                         type="button"

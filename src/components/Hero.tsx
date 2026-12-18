@@ -39,11 +39,11 @@ export function Hero() {
           decoding="async"
           style={{ objectPosition: HERO_IMAGE.position, ...(reduce ? {} : { scale: photoScale }) }}
           initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 0.55 }}
+          animate={{ opacity: 0.45 }}
           transition={{ duration: 1.6, ease: EASE }}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#0b0b0c_0%,rgba(11,11,12,0.55)_38%,rgba(11,11,12,0.35)_62%,#0b0b0c_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#0b0b0c_0%,rgba(11,11,12,0.6)_38%,rgba(11,11,12,0.5)_62%,#0b0b0c_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.7)_0%,transparent_22%,transparent_60%,#0b0b0c_100%)]" />
       </div>
 
@@ -61,7 +61,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div style={reduce ? undefined : { y: nameY, opacity: fade }} className="shell">
-        <h1 className="display text-[30vw] leading-[0.86] md:text-[17vw] xl:text-[15rem]">
+        <h1 className="display text-[30vw] leading-[0.86] [text-shadow:0_4px_40px_rgba(0,0,0,0.55)] md:text-[17vw] xl:text-[15rem]">
           <Lines
             animateOnMount
             delay={0.25}

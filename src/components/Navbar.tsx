@@ -69,11 +69,11 @@ export function Navbar() {
             <Logo className="text-[1.35rem]" />
           </a>
 
-          <ul className="label hidden items-center gap-6 lg:flex xl:gap-8">
+          <ul className="label hidden items-center gap-6 xl:flex 2xl:gap-8">
             {navLinks.map((l, i) => (
               <li key={l.id}>
                 <a href={`#${l.id}`} onClick={go(l.id)} className="ink-link text-bone">
-                  <span className="mr-1.5 text-iron">0{i + 1}</span>
+                  <span className="mr-1.5 hidden text-mute 2xl:inline">0{i + 1}</span>
                   {l.label}
                 </a>
               </li>
@@ -92,7 +92,7 @@ export function Navbar() {
             <button
               ref={toggleRef}
               type="button"
-              className="label -mr-2 p-2 text-bone lg:hidden"
+              className="label -mr-2 p-2 text-bone xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
@@ -113,7 +113,7 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 top-16 bottom-0 flex flex-col justify-between overflow-y-auto bg-ink px-5 pt-8 pb-8 lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 flex flex-col justify-between overflow-y-auto bg-ink px-5 pt-8 pb-8 xl:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}

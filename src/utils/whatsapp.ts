@@ -5,7 +5,6 @@ export type Consultation = {
   style?: string
   zone?: string
   size?: string
-  design?: string
   idea?: string
   budget?: string
   date?: string
@@ -28,7 +27,6 @@ export function buildConsultationMessage(c: Consultation): string {
   if (c.style) lines.push(`Estilo: ${c.style}`)
   if (c.zone) lines.push(`Zona: ${c.zone}`)
   if (c.size) lines.push(`Tamaño: ${c.size}`)
-  if (c.design) lines.push(`¿Tengo diseño?: ${c.design}`)
   const budget = c.budget?.trim()
   if (budget) lines.push(`Presupuesto orientativo: ${budget}`)
   const date = c.date?.trim()

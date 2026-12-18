@@ -125,13 +125,19 @@ function Artist() {
 
   return (
     <div className="shell mt-24 grid gap-12 md:mt-40 md:grid-cols-12 md:items-end md:gap-10">
-      <figure ref={ref} className="md:col-span-5 md:col-start-2">
+      <motion.figure
+        ref={ref}
+        className="md:col-span-5 md:col-start-2"
+        initial={reduce ? false : 'hidden'}
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         <motion.div
           className="relative aspect-[4/5] overflow-hidden bg-coal"
-          initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }}
-          whileInView={{ clipPath: 'inset(0% 0 0 0)' }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          variants={{
+            hidden: { clipPath: 'inset(100% 0 0 0)' },
+            shown: { clipPath: 'inset(0% 0 0 0)', transition: { duration: 1.4, ease: [0.16, 1, 0.3, 1] } },
+          }}
         >
           <motion.img
             src="/images/salva.webp"
@@ -148,7 +154,7 @@ function Artist() {
           <span className="text-bone">Salva Leiva</span>
           <span>En el estudio · Almería</span>
         </figcaption>
-      </figure>
+      </motion.figure>
 
       <div className="md:col-span-5 md:col-start-8 md:pb-12">
         <p className="label text-smoke">Sobre mí</p>
@@ -158,8 +164,8 @@ function Artist() {
         <p className="serif mt-4 text-2xl text-gold md:text-3xl">Tatuador en Almería</p>
         <Reveal>
           <p className="mt-8 max-w-md text-[1.02rem] leading-relaxed text-bone/85">
-            Trabajo la tinta negra en tres lenguajes: puntillismo, geometría y black &amp; grey. Mandalas, patrones
-            y sombras que construyo con paciencia, pensadas para acompañar la forma del cuerpo.
+            Trabajo la tinta negra en cuatro lenguajes: puntillismo, geometría, black &amp; grey y realismo. Mándalas,
+            patrones, retratos y sombras que construyo con paciencia, pensados para acompañar la forma del cuerpo.
           </p>
           <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-smoke">
             Trabajo con cita previa y en sesiones sin prisas, porque una pieza bien hecha necesita su tiempo.

@@ -12,7 +12,8 @@
   --color-coal: #141416;
   --color-ash: #1c1c1f;
   --color-line: #2b2a28;
-  --color-iron: #55534e;
+  --color-iron: #55534e; /* solo líneas y adornos: 2,5:1, no apto para texto */
+  --color-mute: #8a8578; /* texto secundario pequeño: 5,3:1 sobre el negro */
   --color-smoke: #9a978f;
   --color-bone: #ece7dd;
   --color-paper: #f6f4ef;

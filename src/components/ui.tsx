@@ -49,18 +49,20 @@ export function InkButton({
 /** Marcador editorial de sección: "(03) — Work" con una línea que se dibuja. */
 export function SectionLabel({ index, children, className = '' }: { index?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`label flex items-center gap-4 text-smoke ${className}`}>
+    <motion.div
+      className={`label flex items-center gap-4 text-smoke ${className}`}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.5 }}
+    >
       {index && <span className="text-gold">({index})</span>}
       <motion.span
         aria-hidden="true"
-        className="h-px w-12 origin-left bg-iron"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ duration: 1.2, ease: EASE }}
+        className="h-px w-12 origin-left bg-gold/60"
+        variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 1.2, ease: EASE } } }}
       />
       <span>{children}</span>
-    </div>
+    </motion.div>
   )
 }
 
@@ -89,7 +91,12 @@ export function Reveal({
   )
 }
 
-/** Líneas de titular que suben desde una máscara, una tras otra. */
+/**
+ * Líneas de titular que suben desde una máscara, una tras otra.
+ * El disparador (whileInView) va en el contenedor, que siempre es visible: si se pusiera en cada
+ * línea, el texto empezaría recortado por la máscara, el navegador nunca lo vería "en pantalla"
+ * y el titular se quedaría escondido.
+ */
 export function Lines({
   lines,
   className = '',
@@ -108,30 +115,31 @@ export function Lines({
   const hidden = from === 'bottom' ? { y: '105%' } : { x: from === 'left' ? '-40%' : '40%', opacity: 0 }
   const shown = from === 'bottom' ? { y: '0%' } : { x: '0%', opacity: 1 }
   const trigger = animateOnMount
-    ? { animate: shown }
-    : { whileInView: shown, viewport: { once: true, margin: '-10% 0px' } }
+    ? { animate: 'shown' }
+    : { whileInView: 'shown', viewport: { once: true, amount: 0.1 } }
 
   return (
-    <span className={`block ${className}`}>
+    <motion.span className={`block ${className}`} initial="hidden" {...trigger}>
       {lines.map((line, i) => (
         <span key={i} className={`-mt-[0.16em] block overflow-hidden pt-[0.16em] pb-[0.06em] ${lineClassName}`}>
           <motion.span
             className="block will-change-transform"
-            initial={hidden}
-            {...trigger}
-            transition={{ duration: 1.25, ease: EASE, delay: delay + i * 0.12 }}
+            variants={{
+              hidden,
+              shown: { ...shown, transition: { duration: 1.25, ease: EASE, delay: delay + i * 0.12 } },
+            }}
           >
             {line}
           </motion.span>
         </span>
       ))}
-    </span>
+    </motion.span>
   )
 }
 
 /**
  * Encabezado de sección común: «(02) — Estilos», titular en Anton con remate en serif dorada
- * y una entradilla opcional a la derecha.
+ * y una entradilla opcional a la derecha. Mismo patrón que `Lines`: el h2 dispara y los hijos heredan.
  */
 export function SectionHeader({
   id,
@@ -152,14 +160,17 @@ export function SectionHeader({
     <div className="shell grid gap-8 md:grid-cols-12 md:items-end">
       <div className="md:col-span-7">
         <SectionLabel index={index}>{label}</SectionLabel>
-        <h2 id={id} className="mt-6 flex flex-wrap items-baseline gap-x-[0.3em]">
-          <span className="display -mt-[0.16em] block overflow-hidden pt-[0.16em] text-[16vw] md:text-[7.5vw] xl:text-[7rem]">
+        <motion.h2
+          id={id}
+          className="mt-6 flex flex-wrap items-baseline gap-x-[0.3em]"
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <span className="display -mt-[0.16em] block overflow-hidden pt-[0.16em] pb-[0.04em] text-[16vw] text-bone md:text-[7.5vw] xl:text-[7rem]">
             <motion.span
               className="block"
-              initial={{ y: '105%' }}
-              whileInView={{ y: '0%' }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 1.1, ease: EASE }}
+              variants={{ hidden: { y: '105%' }, shown: { y: '0%', transition: { duration: 1.1, ease: EASE } } }}
             >
               {title}
             </motion.span>
@@ -167,19 +178,19 @@ export function SectionHeader({
           {accent && (
             <motion.span
               className="serif text-[11vw] leading-none text-gold md:text-[5vw] xl:text-[4.6rem]"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.25 }}
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: 0.25 } },
+              }}
             >
               {accent}
             </motion.span>
           )}
-        </h2>
+        </motion.h2>
       </div>
       {intro && (
         <Reveal className="md:col-span-5 md:pb-3" y={16}>
-          <p className="max-w-md text-[1rem] leading-relaxed text-bone/75 md:ml-auto">{intro}</p>
+          <p className="max-w-md text-[1rem] leading-relaxed text-bone/80 md:ml-auto">{intro}</p>
         </Reveal>
       )}
     </div>

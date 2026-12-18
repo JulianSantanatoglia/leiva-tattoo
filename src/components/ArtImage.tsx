@@ -266,7 +266,7 @@ export function ArtImage({
           </svg>
           {showTag && (
             <span aria-hidden="true" className="label pointer-events-none absolute bottom-2 left-2 text-[9px] text-smoke/70">
-              Placeholder
+              Provisional
             </span>
           )}
         </>

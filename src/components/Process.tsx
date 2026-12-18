@@ -23,19 +23,22 @@ export function Process() {
           <motion.li
             key={s.index}
             className="relative overflow-hidden rounded-[4px] border border-line bg-coal p-6"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
+            initial={reduce ? false : 'hidden'}
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: i * 0.08 } },
+            }}
           >
             {/* Línea dorada que se dibuja al entrar, como el trazo de un paso al siguiente. */}
             <motion.span
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-px origin-left bg-gold"
-              initial={reduce ? false : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.12 }}
+              variants={{
+                hidden: { scaleX: 0 },
+                shown: { scaleX: 1, transition: { duration: 1, ease: EASE, delay: 0.2 + i * 0.12 } },
+              }}
             />
             <p className="display text-5xl text-transparent [-webkit-text-stroke:1px_var(--color-gold)]">{s.index}</p>
             <h3 className="mt-5 text-lg font-semibold text-bone">{s.title}</h3>

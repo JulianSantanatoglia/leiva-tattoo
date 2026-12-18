@@ -24,7 +24,7 @@ const cards = [
   },
   {
     label: 'Pago',
-    value: tattooArtist.payment.join(' o '),
+    value: 'Bizum o tarjeta',
     text: 'Puedes pagar la seña y la sesión con Bizum o con tarjeta.',
   },
 ]
@@ -54,7 +54,7 @@ export function Booking() {
             transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
           >
             <p className="label text-gold">{c.label}</p>
-            <p className="display mt-4 text-4xl">{c.value}</p>
+            <p className="display mt-4 text-[2rem] leading-none">{c.value}</p>
             <p className="mt-4 text-[0.95rem] leading-relaxed text-bone/75">{c.text}</p>
           </motion.li>
         ))}
