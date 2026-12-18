@@ -70,6 +70,10 @@ export const bodyViews: BodyView[] = [
       { zone: 'abdomen', d: 'M100 122 L100 196 L86 194 Q84 180 78 168 L88 164 Q85 145 86 124 Z', mirror: true },
       { zone: 'cadera', d: 'M78 168 Q84 180 86 194 L100 196 L100 212 L71 200 Q72 185 78 168 Z', mirror: true },
       ...limbs('espinilla', 'M71 200 L100 212'),
+      // Subzonas: van al final para pintarse encima y recibir el clic antes que la zona que las contiene.
+      { zone: 'esternon', d: 'M96 70 L104 70 L104 120 L100 123 L96 120 Z' },
+      { zone: 'axila', d: 'M64 88 Q70 84 75 90 L76 108 Q71 110 68 104 Z', mirror: true },
+      { zone: 'ingle', d: 'M82 197 L100 205 L100 212 L78 202 Z', mirror: true },
     ],
   },
   {

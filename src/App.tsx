@@ -1,26 +1,29 @@
 import { MotionConfig } from 'motion/react'
 import { useState } from 'react'
 import { Backdrop } from './components/Backdrop'
-import { Contact, InstagramSection } from './components/Closing'
+import { Booking } from './components/Booking'
+import { Contact } from './components/Closing'
+import { Faq } from './components/Faq'
 import { Gallery } from './components/Gallery'
 import { Hero } from './components/Hero'
 import { Manifesto, StylesBand } from './components/Manifesto'
 import { Navbar } from './components/Navbar'
 import { PainScale } from './components/PainScale'
 import { Process } from './components/Process'
+import { Reviews } from './components/Reviews'
 import { StyleSection } from './components/StyleSection'
-import { TattooFinder } from './components/TattooFinder'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { WhatsAppForm } from './components/WhatsAppForm'
-import type { FinderSelection } from './data/content'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { scrollToId } from './utils/scroll'
+import type { Consultation } from './utils/whatsapp'
 
 export default function App() {
   useSmoothScroll()
-  // El Tattoo Finder puede precargar el formulario de consulta.
-  const [prefill, setPrefill] = useState<{ version: number; data: FinderSelection }>({ version: 0, data: {} })
+  // El mapa de dolor puede precargar la zona en el formulario de consulta.
+  const [prefill, setPrefill] = useState<{ version: number; data: Consultation }>({ version: 0, data: {} })
 
-  const refine = (data: FinderSelection) => {
+  const refine = (data: Consultation) => {
     setPrefill((p) => ({ version: p.version + 1, data }))
     requestAnimationFrame(() => scrollToId('consulta'))
   }
@@ -40,15 +43,17 @@ export default function App() {
         <Hero />
         <StylesBand />
         <Manifesto />
-        <StyleSection />
         <Gallery />
+        <StyleSection />
         <Process />
         <PainScale onConsult={(zone) => refine({ zone })} />
-        <TattooFinder onRefine={refine} />
+        <Booking />
+        <Reviews />
+        <Faq />
         <WhatsAppForm key={prefill.version} initial={prefill.data} />
-        <InstagramSection />
         <Contact />
       </main>
+      <WhatsAppFloat />
     </MotionConfig>
   )
 }

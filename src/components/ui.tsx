@@ -47,10 +47,10 @@ export function InkButton({
 }
 
 /** Marcador editorial de sección: "(03) — Work" con una línea que se dibuja. */
-export function SectionLabel({ index, children, className = '' }: { index: string; children: ReactNode; className?: string }) {
+export function SectionLabel({ index, children, className = '' }: { index?: string; children: ReactNode; className?: string }) {
   return (
     <div className={`label flex items-center gap-4 text-smoke ${className}`}>
-      <span>({index})</span>
+      {index && <span className="text-gold">({index})</span>}
       <motion.span
         aria-hidden="true"
         className="h-px w-12 origin-left bg-iron"
@@ -114,7 +114,7 @@ export function Lines({
   return (
     <span className={`block ${className}`}>
       {lines.map((line, i) => (
-        <span key={i} className={`block overflow-hidden pb-[0.06em] ${lineClassName}`}>
+        <span key={i} className={`-mt-[0.16em] block overflow-hidden pt-[0.16em] pb-[0.06em] ${lineClassName}`}>
           <motion.span
             className="block will-change-transform"
             initial={hidden}
@@ -126,5 +126,62 @@ export function Lines({
         </span>
       ))}
     </span>
+  )
+}
+
+/**
+ * Encabezado de sección común: «(02) — Estilos», titular en Anton con remate en serif dorada
+ * y una entradilla opcional a la derecha.
+ */
+export function SectionHeader({
+  id,
+  index,
+  label,
+  title,
+  accent,
+  intro,
+}: {
+  id: string
+  index?: string
+  label: string
+  title: string
+  accent?: string
+  intro?: ReactNode
+}) {
+  return (
+    <div className="shell grid gap-8 md:grid-cols-12 md:items-end">
+      <div className="md:col-span-7">
+        <SectionLabel index={index}>{label}</SectionLabel>
+        <h2 id={id} className="mt-6 flex flex-wrap items-baseline gap-x-[0.3em]">
+          <span className="display -mt-[0.16em] block overflow-hidden pt-[0.16em] text-[16vw] md:text-[7.5vw] xl:text-[7rem]">
+            <motion.span
+              className="block"
+              initial={{ y: '105%' }}
+              whileInView={{ y: '0%' }}
+              viewport={{ once: true, margin: '-10% 0px' }}
+              transition={{ duration: 1.1, ease: EASE }}
+            >
+              {title}
+            </motion.span>
+          </span>
+          {accent && (
+            <motion.span
+              className="serif text-[11vw] leading-none text-gold md:text-[5vw] xl:text-[4.6rem]"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10% 0px' }}
+              transition={{ duration: 0.6, ease: EASE, delay: 0.25 }}
+            >
+              {accent}
+            </motion.span>
+          )}
+        </h2>
+      </div>
+      {intro && (
+        <Reveal className="md:col-span-5 md:pb-3" y={16}>
+          <p className="max-w-md text-[1rem] leading-relaxed text-bone/75 md:ml-auto">{intro}</p>
+        </Reveal>
+      )}
+    </div>
   )
 }

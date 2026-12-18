@@ -1,10 +1,16 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useRef, type MouseEvent } from 'react'
-import { tattooArtist } from '../config/artist'
-import { scrollToId } from '../utils/scroll'
+import { useRef } from 'react'
+import { googleProfileUrl, instagramUrl, tattooArtist } from '../config/artist'
+import { whatsappUrl } from '../utils/whatsapp'
 import { InkLink, Lines } from './ui'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+
+/**
+ * PENDIENTE (Salva): foto de la manga con el ojo en el pliegue del brazo, centrada en el ojo.
+ * Mientras tanto, una pieza real del portfolio.
+ */
+const HERO_IMAGE = { src: '/images/tattoo-02.webp', width: 859, height: 1600, position: '50% 30%' }
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -12,11 +18,7 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const nameY = useTransform(scrollYProgress, [0, 1], ['0%', '-18%'])
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-
-  const toConsult = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    scrollToId('finder')
-  }
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14])
 
   const fadeIn = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 12 },
@@ -25,60 +27,87 @@ export function Hero() {
   })
 
   return (
-    <section id="top" ref={ref} className="relative flex min-h-svh flex-col justify-between pt-24 pb-6 md:pb-8">
-      <motion.div {...fadeIn(0.9)} className="shell label flex justify-between text-smoke">
+    <section id="top" ref={ref} className="relative isolate flex min-h-svh flex-col justify-between overflow-hidden pt-24 pb-8">
+      {/* Foto de fondo oscurecida con degradados laterales (sin viñeta circular). */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#1a1a1c,#0b0b0c)]">
+        <motion.img
+          src={HERO_IMAGE.src}
+          alt=""
+          width={HERO_IMAGE.width}
+          height={HERO_IMAGE.height}
+          fetchPriority="high"
+          decoding="async"
+          style={{ objectPosition: HERO_IMAGE.position, ...(reduce ? {} : { scale: photoScale }) }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 0.55 }}
+          transition={{ duration: 1.6, ease: EASE }}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#0b0b0c_0%,rgba(11,11,12,0.55)_38%,rgba(11,11,12,0.35)_62%,#0b0b0c_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.7)_0%,transparent_22%,transparent_60%,#0b0b0c_100%)]" />
+      </div>
+
+      <motion.div {...fadeIn(0.9)} className="shell label flex justify-between gap-6 text-smoke">
         <p>
-          {tattooArtist.role}
+          Tatuador
           <br />
           Almería / España
         </p>
         <p className="text-right">
-          Puntillismo
+          Puntillismo · Geometría
           <br />
-          Geometría
-          <br />
-          Black &amp; Grey
+          Black &amp; Grey · Realismo
         </p>
       </motion.div>
 
       <motion.div style={reduce ? undefined : { y: nameY, opacity: fade }} className="shell">
-        <h1 className="display text-[33vw] leading-[0.8] md:text-[21vw] xl:text-[19.5rem]">
+        <h1 className="display text-[30vw] leading-[0.86] md:text-[17vw] xl:text-[15rem]">
           <Lines
             animateOnMount
             delay={0.25}
             lines={[
               <span key="a">{tattooArtist.firstName}</span>,
-              <span key="b" className="block text-right">
-                <span className="serif mr-[0.08em] align-top text-[0.16em] leading-none text-smoke normal-case">
-                  tatuador
-                </span>
+              <span key="b" className="block pl-[0.18em]">
                 {tattooArtist.lastName}
               </span>,
             ]}
           />
-          <span className="sr-only">, tatuador en Almería</span>
+          <span className="sr-only"> — Tatuador en Almería</span>
         </h1>
       </motion.div>
 
-      <motion.div
-        {...fadeIn(1.2)}
-        className="shell grid grid-cols-1 items-end gap-8 md:grid-cols-12"
-      >
-        <p className="max-w-sm text-[0.95rem] leading-relaxed text-smoke md:col-span-5">
-          Hago tatuajes a medida en puntillismo, geometría y black &amp; grey.{' '}
-          <span className="text-bone">Dibujo cada pieza para una sola piel.</span>
+      <motion.div {...fadeIn(1.2)} className="shell">
+        <p className="max-w-md text-[1.02rem] leading-relaxed text-bone/85">
+          <strong className="font-semibold text-bone">Tatuador en Almería.</strong> Hago tatuajes a medida en
+          puntillismo, geometría, black &amp; grey y realismo. Dibujo cada pieza para una sola piel.
         </p>
-        <div className="flex items-end justify-between gap-6 md:col-span-7 md:justify-end md:gap-16">
-          <InkLink href="#finder" onClick={toConsult} variant="solid">
-            Empieza tu idea
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <InkLink href={whatsappUrl()} target="_blank" rel="noopener noreferrer" variant="solid">
+            Pide cita
           </InkLink>
-          <div className="label flex flex-col items-center gap-3 text-smoke" aria-hidden="true">
-            <span>Baja</span>
-            <span className="relative h-12 w-px overflow-hidden bg-line">
-              <span className="scroll-cue absolute inset-0 bg-bone" />
+          <InkLink href={instagramUrl} target="_blank" rel="noopener noreferrer">
+            Ver trabajos
+          </InkLink>
+          <a
+            href={googleProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-12 items-center gap-2 rounded-full border border-line bg-ink/60 px-4 text-sm text-bone/90 transition-colors hover:border-gold"
+          >
+            <span aria-hidden="true" className="tracking-[0.15em] text-gold">
+              ★★★★★
             </span>
-          </div>
+            <span>
+              <strong className="font-semibold text-bone">{tattooArtist.googleRating}</strong> en Google ·{' '}
+              {tattooArtist.studio.split(' ')[0]}
+            </span>
+          </a>
         </div>
+        <p className="mt-6 text-sm text-smoke">
+          Trabajo con <strong className="font-semibold text-bone">cita previa</strong> en{' '}
+          <strong className="font-semibold text-bone">{tattooArtist.studio}</strong>, {tattooArtist.address.street},{' '}
+          {tattooArtist.address.city}.
+        </p>
       </motion.div>
     </section>
   )

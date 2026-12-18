@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PENDIENTE DOMINIO: añadir la línea siguiente cuando esté el dominio y public/sitemap.xml
+# Sitemap: https://DOMINIO/sitemap.xml

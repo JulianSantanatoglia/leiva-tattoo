@@ -1,4 +1,4 @@
-export type StyleKey = 'dotwork' | 'geometry' | 'blackgrey'
+export type StyleKey = 'dotwork' | 'geometry' | 'blackgrey' | 'realism'
 
 export type TattooStyle = {
   key: StyleKey
@@ -6,9 +6,8 @@ export type TattooStyle = {
   title: string
   local: string
   text: string
-  detail: string
-  /** Foto real que ilustra el estilo. */
-  image: { src: string; width: number; height: number }
+  /** Para qué piezas encaja mejor (va resaltado). */
+  ideal: string
 }
 
 export const tattooStyles: TattooStyle[] = [
@@ -16,28 +15,33 @@ export const tattooStyles: TattooStyle[] = [
     key: 'dotwork',
     index: '01',
     title: 'Puntillismo',
-    local: 'Punto a punto',
+    local: 'punto a punto',
     text: 'Construyo las sombras punto a punto. Texturas suaves y profundas que envejecen bien en la piel.',
-    detail: 'Miles de puntos. Ninguno al azar.',
-    image: { src: '/images/tattoo-07.webp', width: 1320, height: 1496 },
+    ideal: 'Ideal para mándalas, patrones y sombreados delicados.',
   },
   {
     key: 'geometry',
     index: '02',
     title: 'Geometría',
-    local: 'Línea y proporción',
+    local: 'línea y proporción',
     text: 'Simetría, proporción y línea limpia. Mido cada diseño para que siga la forma del cuerpo.',
-    detail: 'Compás, regla y pulso.',
-    image: { src: '/images/tattoo-03.webp', width: 1031, height: 1600 },
+    ideal: 'Ideal para hexágonos, flores de la vida y piezas que envuelven la zona.',
   },
   {
     key: 'blackgrey',
     index: '03',
     title: 'Black & Grey',
-    local: 'Negro y grises',
+    local: 'negro y grises',
     text: 'Diluyo la tinta negra y la trabajo por capas. Volumen, luz y contraste sin necesidad de un solo color.',
-    detail: 'Todo lo que cabe entre el negro y la piel.',
-    image: { src: '/images/tattoo-01.webp', width: 1256, height: 1370 },
+    ideal: 'Ideal para piezas con profundidad y sombras suaves.',
+  },
+  {
+    key: 'realism',
+    index: '04',
+    title: 'Realismo',
+    local: 'fiel a la referencia',
+    text: 'Retratos y figuras que respetan cada detalle de la foto de partida, construidos con grises y contraste.',
+    ideal: 'Ideal para retratos y recuerdos con historia.',
   },
 ]
 
@@ -45,4 +49,5 @@ export const styleName: Record<StyleKey, string> = {
   dotwork: 'Puntillismo',
   geometry: 'Geometría',
   blackgrey: 'Black & Grey',
+  realism: 'Realismo',
 }

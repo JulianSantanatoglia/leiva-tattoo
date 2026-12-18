@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, type MouseEvent } from 'react'
-import { tattooStyles } from '../data/tattooStyles'
+import { promises } from '../data/content'
 import { scrollToId } from '../utils/scroll'
 import { InkLink, Lines, Reveal, SectionLabel } from './ui'
 
@@ -23,42 +23,40 @@ const TOKENS: Token[] = (() => {
 function Word({ token, progress, range }: { token: Token; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.16, 1])
   return (
-    <motion.span style={{ opacity }} className={token.italic ? 'serif' : undefined}>
+    <motion.span style={{ opacity }} className={token.italic ? 'serif text-gold' : undefined}>
       {token.text}{' '}
     </motion.span>
   )
 }
 
-/** Escena 02: el nombre se desvanece, aparecen los estilos y la declaración. */
+/** Palabras de la banda giratoria: rellenas y en contorno, alternadas. */
+const BAND = ['Black & Grey', 'Realismo', 'Mándalas', 'Puntillismo', 'Geometría']
+
+/** Banda bajo la portada: gira sola sin parar; el scroll le suma un leve empuje. */
 export function StylesBand() {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const left = useTransform(scrollYProgress, [0, 1], ['4%', '-30%'])
-  const right = useTransform(scrollYProgress, [0, 1], ['-30%', '4%'])
-  const row = tattooStyles.map((s) => s.title)
+  const drift = useTransform(scrollYProgress, [0, 1], ['2%', '-12%'])
 
   return (
-    <div ref={ref} className="relative overflow-hidden border-y border-line bg-ink py-6 md:py-10">
-      <p className="sr-only">Especialidades: puntillismo, geometría y black &amp; grey.</p>
-      <div aria-hidden="true" className="display text-[15vw] leading-[0.9] md:text-[9vw]">
-        <motion.div style={reduce ? undefined : { x: left }} className="flex gap-[0.35em] whitespace-nowrap">
-          {[...row, ...row].map((t, i) => (
-            <span key={i} className="flex items-center gap-[0.35em]">
-              {t}
-              <span className="inline-block size-[0.14em] rotate-45 border border-smoke" />
+    <div ref={ref} className="relative overflow-hidden border-y border-line bg-ink py-5 md:py-7">
+      <p className="sr-only">Especialidades: black &amp; grey, realismo, mándalas, puntillismo y geometría.</p>
+      <motion.div aria-hidden="true" style={reduce ? undefined : { x: drift }} className="display text-[13vw] leading-none md:text-[6.5vw]">
+        {/* Dos copias idénticas: la animación desplaza -50% y el bucle no se nota. */}
+        <div className="marquee flex w-max whitespace-nowrap">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex">
+              {[...BAND, ...BAND].map((t, i) => (
+                <span key={i} className="flex items-center gap-[0.45em] pr-[0.45em]">
+                  <span className={i % 2 ? 'text-transparent [-webkit-text-stroke:1px_var(--color-smoke)]' : undefined}>{t}</span>
+                  <span className="inline-block size-[0.16em] rotate-45 bg-gold" />
+                </span>
+              ))}
             </span>
           ))}
-        </motion.div>
-        <motion.div
-          style={reduce ? undefined : { x: right }}
-          className="flex gap-[0.35em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_var(--color-iron)]"
-        >
-          {[...row, ...row].reverse().map((t, i) => (
-            <span key={i}>{t}</span>
-          ))}
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </div>
   )
 }
@@ -72,7 +70,7 @@ export function Manifesto() {
     <section aria-labelledby="manifesto-title" className="relative bg-ink/70 py-28 md:py-44">
       <div className="shell grid gap-12 md:grid-cols-12">
         <div className="md:col-span-3">
-          <SectionLabel index="01">Manifiesto</SectionLabel>
+          <SectionLabel>Manifiesto</SectionLabel>
           <h2 id="manifesto-title" className="sr-only">
             Manifiesto
           </h2>
@@ -88,6 +86,23 @@ export function Manifesto() {
                 <Word key={i} token={t} progress={scrollYProgress} range={[i / TOKENS.length, (i + 1) / TOKENS.length]} />
               ))}
         </p>
+
+        {/* Separadores de 1px con el truco gap + fondo de línea. */}
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 md:col-span-12 lg:grid-cols-4">
+          {promises.map((p, i) => (
+            <motion.li
+              key={p.title}
+              className="bg-coal p-6"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10% 0px' }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+            >
+              <h3 className="display text-2xl">{p.title}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-bone/80">{p.text}</p>
+            </motion.li>
+          ))}
+        </ul>
 
       </div>
 
@@ -105,7 +120,7 @@ function Artist() {
 
   const toWork = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
-    scrollToId('work')
+    scrollToId('trabajos')
   }
 
   return (
@@ -140,7 +155,7 @@ function Artist() {
         <h3 className="display mt-4 text-[20vw] md:text-[7vw] xl:text-[7rem]">
           <Lines lines={['Salva', 'Leiva']} from="right" />
         </h3>
-        <p className="serif mt-4 text-2xl text-smoke md:text-3xl">Tatuador en Almería</p>
+        <p className="serif mt-4 text-2xl text-gold md:text-3xl">Tatuador en Almería</p>
         <Reveal>
           <p className="mt-8 max-w-md text-[1.02rem] leading-relaxed text-bone/85">
             Trabajo la tinta negra en tres lenguajes: puntillismo, geometría y black &amp; grey. Mandalas, patrones
@@ -149,7 +164,7 @@ function Artist() {
           <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-smoke">
             Trabajo con cita previa y en sesiones sin prisas, porque una pieza bien hecha necesita su tiempo.
           </p>
-          <InkLink href="#work" onClick={toWork} className="mt-10">
+          <InkLink href="#trabajos" onClick={toWork} className="mt-10">
             Ver mi trabajo
           </InkLink>
         </Reveal>

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource/anton/latin-400.css';
 @import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource/instrument-serif/latin-400.css';
 @import '@fontsource/instrument-serif/latin-400-italic.css';
@@ -6,15 +7,20 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  --color-ink: #0b0b0a;
-  --color-coal: #121211;
-  --color-ash: #1b1b19;
-  --color-line: #2b2a27;
+  /* Identidad de marca (documento de Salva): negro, hueso y acento dorado con moderación. */
+  --color-ink: #0b0b0c;
+  --color-coal: #141416;
+  --color-ash: #1c1c1f;
+  --color-line: #2b2a28;
   --color-iron: #55534e;
   --color-smoke: #9a978f;
-  --color-bone: #e9e6df;
+  --color-bone: #ece7dd;
   --color-paper: #f6f4ef;
+  --color-gold: #c9a45c;
+  --color-gold-light: #e0c078;
+  --color-whatsapp: #25d366;
 
+  --font-display: 'Anton', 'Archivo Variable', sans-serif;
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -49,7 +55,7 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-bone);
+    outline: 2px solid var(--color-gold);
     outline-offset: 4px;
   }
 
@@ -63,13 +69,12 @@
 }
 
 @layer components {
-  /* Titulares: grotesca condensada, pesada, muy apretada. */
+  /* Titulares: Anton en mayúsculas (tildes incluidas). */
   .display {
-    font-family: var(--font-sans);
-    font-stretch: 70%;
-    font-weight: 800;
-    line-height: 0.84;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
@@ -122,7 +127,9 @@
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.5s var(--ease-ink);
+    transition:
+      color 0.5s var(--ease-ink),
+      border-color 0.5s var(--ease-ink);
   }
   .ink-btn::before {
     content: '';
@@ -142,16 +149,19 @@
     color: var(--color-ink);
   }
   .ink-btn--solid::before {
-    background: var(--color-ink);
+    background: var(--color-gold);
   }
   @media (hover: hover) {
-    .ink-btn:hover {
-      color: var(--color-ink);
+    /* Secundario: borde y texto dorados. Principal: se rellena de dorado. */
+    .ink-btn:not(.ink-btn--solid):hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
     }
     .ink-btn--solid:hover {
-      color: var(--color-bone);
+      border-color: var(--color-gold);
+      color: var(--color-ink);
     }
-    .ink-btn:hover::before {
+    .ink-btn--solid:hover::before {
       transform: scaleY(1);
     }
     .ink-btn:hover .bracket-l {
@@ -210,6 +220,18 @@
     100% { transform: translate(0, 0); }
   }
 
+  /* Banda de estilos que gira sin parar (dos copias del contenido, desplazamiento -50%). */
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee--reverse {
+    animation-direction: reverse;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
   .scroll-cue {
     animation: cue 2.4s var(--ease-ink) infinite;
     transform-origin: top;
@@ -224,7 +246,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .grain,
-  .scroll-cue {
+  .scroll-cue,
+  .marquee {
     animation: none;
   }
   .ink-btn,
