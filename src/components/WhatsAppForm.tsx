@@ -115,7 +115,7 @@ export function WhatsAppForm({ initial }: { initial?: Consultation }) {
   }
 
   return (
-    <section id="consulta" aria-labelledby="consulta-title" className="relative border-t border-line bg-ink/85 py-24 md:py-36">
+    <section id="consulta" aria-labelledby="consulta-title" className="relative border-t border-line bg-ink py-24 md:py-36">
       <SectionHeader
         id="consulta-title"
         label="Consulta"

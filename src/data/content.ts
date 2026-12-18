@@ -273,7 +273,7 @@ export const faqs = [
   },
   {
     q: '¿Cómo puedo pagar?',
-    a: 'Con Bizum o con tarjeta.',
+    a: 'En efectivo, con Bizum o con tarjeta.',
   },
   {
     q: '¿Haces retoques?',

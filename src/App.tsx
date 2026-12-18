@@ -1,6 +1,5 @@
 import { MotionConfig } from 'motion/react'
 import { useState } from 'react'
-import { Backdrop } from './components/Backdrop'
 import { Booking } from './components/Booking'
 import { Contact } from './components/Closing'
 import { Faq } from './components/Faq'
@@ -36,7 +35,6 @@ export default function App() {
       >
         Saltar al contenido
       </a>
-      <Backdrop />
       <div className="grain" aria-hidden="true" />
       <Navbar />
       <main id="main" className="relative z-10">

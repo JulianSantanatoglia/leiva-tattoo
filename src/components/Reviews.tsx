@@ -9,7 +9,7 @@ export function Reviews() {
   const reduce = useReducedMotion()
 
   return (
-    <section aria-labelledby="opiniones-title" className="relative border-t border-line bg-ink/85 py-24 md:py-36">
+    <section aria-labelledby="opiniones-title" className="relative border-t border-line bg-ink py-24 md:py-36">
       <SectionHeader
         id="opiniones-title"
         label="Opiniones"

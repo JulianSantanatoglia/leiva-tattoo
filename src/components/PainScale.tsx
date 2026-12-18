@@ -25,7 +25,7 @@ export function PainScale({ onConsult }: { onConsult: (zone: string) => void }) 
   }
 
   return (
-    <section id="dolor" aria-labelledby="dolor-title" className="relative border-t border-line bg-ink/85 py-24 md:py-36">
+    <section id="dolor" aria-labelledby="dolor-title" className="relative border-t border-line bg-ink py-24 md:py-36">
       <SectionHeader
         id="dolor-title"
         index="04"

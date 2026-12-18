@@ -67,7 +67,7 @@ export function Manifesto() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] })
 
   return (
-    <section aria-labelledby="manifesto-title" className="relative bg-ink/70 py-28 md:py-44">
+    <section aria-labelledby="manifesto-title" className="relative bg-ink py-28 md:py-44">
       <div className="shell grid gap-12 md:grid-cols-12">
         <div className="md:col-span-3">
           <SectionLabel>Manifiesto</SectionLabel>

@@ -24,8 +24,8 @@ const cards = [
   },
   {
     label: 'Pago',
-    value: 'Bizum o tarjeta',
-    text: 'Puedes pagar la seña y la sesión con Bizum o con tarjeta.',
+    value: 'Efectivo, Bizum o tarjeta',
+    text: 'Puedes pagar en efectivo, con Bizum o con tarjeta, como te venga mejor.',
   },
 ]
 

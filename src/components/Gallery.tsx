@@ -196,7 +196,7 @@ export function Gallery() {
   )
 
   return (
-    <section id="trabajos" aria-labelledby="trabajos-title" className="relative bg-ink/80 py-24 md:py-36">
+    <section id="trabajos" aria-labelledby="trabajos-title" className="relative bg-ink py-24 md:py-36">
       <SectionHeader
         id="trabajos-title"
         index="01"

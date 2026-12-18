@@ -8,7 +8,7 @@ export function StyleSection() {
   const reduce = useReducedMotion()
 
   return (
-    <section id="estilos" aria-labelledby="estilos-title" className="relative border-t border-line bg-ink/80 py-24 md:py-36">
+    <section id="estilos" aria-labelledby="estilos-title" className="relative border-t border-line bg-ink py-24 md:py-36">
       <SectionHeader
         id="estilos-title"
         index="02"

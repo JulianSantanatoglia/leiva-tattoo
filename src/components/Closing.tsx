@@ -4,6 +4,7 @@ import {
   fullAddress,
   googleProfileUrl,
   instagramUrl,
+  mapsEmbedUrl,
   mapsUrl,
   phoneDisplay,
   tattooArtist,
@@ -77,18 +78,24 @@ export function Contact() {
           </div>
 
           <Reveal className="md:col-span-5" y={16}>
-            {/* Tarjeta de mapa sin iframe de Google (evita cookies de terceros); el botón abre la ruta. */}
-            <div className="relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-[4px] border border-line bg-coal p-6">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] bg-[size:44px_44px] opacity-60"
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(201,164,92,0.14),transparent_55%)]" />
-              <span aria-hidden="true" className="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2">
-                <span className="absolute inset-0 -m-3 animate-ping rounded-full bg-gold/30" />
-                <span className="relative block size-4 rotate-45 rounded-[3px_50%_50%_50%] bg-gold" />
-              </span>
-              <div className="relative">
+            <div className="flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-coal">
+              {/*
+                Mapa de Google embebido, centrado en el estudio. Se oscurece con un filtro
+                (invertir + girar el tono) para que encaje con la web sin perder el color del pin.
+                OJO: el mapa de Google instala cookies de terceros; hay que mencionarlo en la
+                política de cookies cuando estén los textos legales.
+              */}
+              <div className="relative min-h-[18rem] flex-1 bg-ash">
+                <iframe
+                  title={`Mapa: ${tattooArtist.studio}, ${fullAddress}`}
+                  src={mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full border-0 [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.8)_contrast(0.95)]"
+                />
+              </div>
+              <div className="border-t border-line p-6">
                 <p className="text-lg font-semibold text-bone">{tattooArtist.studio}</p>
                 <p className="mt-1 text-bone/70">{fullAddress}</p>
                 <InkLink href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-5 w-full">
