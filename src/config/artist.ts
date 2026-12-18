@@ -17,7 +17,7 @@ export const tattooArtist = {
   email: 'leivatattooink@hotmail.com',
   studio: '44Needles Tattoo & Gallery',
   address: {
-    street: 'Ctra. de Granada, 44',
+    street: 'Ctra. Granada, 44',
     postalCode: '04009',
     city: 'Almería',
   },
@@ -37,7 +37,9 @@ export const emailUrl = `mailto:${tattooArtist.email}`
 
 export const fullAddress = `${tattooArtist.address.street}, ${tattooArtist.address.postalCode} ${tattooArtist.address.city}`
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`
+/** Ubicación exacta del estudio en Google Maps (enlace facilitado por Salva). */
+export const mapsUrl =
+  'https://www.google.com/maps/place/Ctra.+Granada,+44,+04009+Almer%C3%ADa/@36.8550535,-2.4493755,17z/data=!4m6!3m5!1s0xd7a9e106acafcb9:0x803759485fd1d4f9!8m2!3d36.8550535!4d-2.4493755!16s%2Fg%2F11rg60cqf8'
 
 /**
  * PENDIENTE: sustituir por el enlace exacto de la ficha de Google de 44Needles.
