@@ -6,11 +6,8 @@ import { InkLink, Lines } from './ui'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-/**
- * PENDIENTE (Salva): foto de la manga con el ojo en el pliegue del brazo, centrada en el ojo.
- * Mientras tanto, una pieza real del portfolio.
- */
-const HERO_IMAGE = { src: '/images/tattoo-02.webp', width: 859, height: 1600, position: '50% 30%' }
+/** Portada: manga con el ojo en el pliegue del brazo, centrada en el ojo. */
+const HERO_IMAGE = { src: '/images/portada-manga-ojo-almeria.webp', width: 1240, height: 1040, position: '50% 38%' }
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)

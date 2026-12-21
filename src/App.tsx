@@ -36,7 +36,6 @@ export default function App() {
       >
         Saltar al contenido
       </a>
-      <div className="grain" aria-hidden="true" />
       <Navbar />
       <main id="main" className="relative z-10">
         <Hero />

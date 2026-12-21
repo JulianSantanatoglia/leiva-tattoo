@@ -178,8 +178,8 @@ export function Gallery() {
   const items = filter === 'all' ? gallery : gallery.filter((g) => g.styles.includes(filter))
   const bn = items.filter((g) => g.tone === 'bn')
   const color = items.filter((g) => g.tone === 'color')
-  // Solo se separa en dos columnas cuando hay fotos de ambos tonos (B/N a la izquierda, color a la derecha).
-  const split = gallery.some((g) => g.tone === 'bn') && gallery.some((g) => g.tone === 'color')
+  // Dos columnas (B/N a la izquierda, color a la derecha) solo si el filtro deja fotos de ambos tonos.
+  const split = bn.length > 0 && color.length > 0
   const ordered = split ? [...bn, ...color] : items
 
   const close = () => setOpen(null)
